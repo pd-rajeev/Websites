@@ -1,0 +1,300 @@
+.loader {
+  --blue: #1786d8;
+  --cyan: #19c6d1;
+  --purple: #7138d9;
+  --green: #63c832;
+
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(24, 130, 220, .10), transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(100, 55, 220, .07), transparent 42%),
+    #020711;
+  opacity: 1;
+  transition: opacity 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.loaderExit {
+  opacity: 0;
+}
+
+.ambientGlow {
+  position: absolute;
+  width: min(52vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(24, 157, 255, .10) 0%,
+    rgba(94, 55, 220, .04) 35%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  animation: ambient 5s ease-in-out both;
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 86vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.waveStage {
+  position: relative;
+  width: min(700px, 82vw);
+  height: 150px;
+  display: grid;
+  place-items: center;
+  animation: waveStageIn 5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.waveform {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .55vw, 7px);
+  filter: drop-shadow(0 0 8px rgba(22, 166, 255, .45));
+}
+
+.bar {
+  width: clamp(3px, .38vw, 6px);
+  height: var(--h);
+  max-height: 100px;
+  min-height: 8px;
+  border-radius: 999px;
+  transform-origin: center;
+  background: linear-gradient(
+    to bottom,
+    #1c8ce4 0%,
+    #27b9df 45%,
+    #6d3bda 72%,
+    #62c932 100%
+  );
+  opacity: .95;
+  animation:
+    voiceBar 620ms ease-in-out infinite alternate,
+    barColor 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -42ms);
+}
+
+.waveLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(25, 198, 209, .35),
+    rgba(113, 56, 217, .5),
+    rgba(99, 200, 50, .35),
+    transparent
+  );
+  box-shadow: 0 0 14px rgba(22, 155, 255, .5);
+}
+
+.logoStage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(290px, 55vw);
+  transform: translate(-50%, -50%) scale(.55);
+  opacity: 0;
+  z-index: 4;
+  animation: logoReveal 5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 0 16px rgba(23, 134, 216, .22))
+    drop-shadow(0 0 28px rgba(99, 200, 50, .12));
+}
+
+.logoGlow {
+  position: absolute;
+  inset: 20% 15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(28, 153, 229, .20),
+    rgba(106, 53, 216, .08) 40%,
+    transparent 72%
+  );
+  filter: blur(24px);
+}
+
+.brandText {
+  margin-top: 20px;
+  font: 700 clamp(22px, 3vw, 34px)/1 system-ui, sans-serif;
+  letter-spacing: .28em;
+  padding-left: .28em;
+  background: linear-gradient(90deg, #1689d7, #20b9cf 42%, #62c832);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: brandIn 5s ease both;
+}
+
+.tagline {
+  margin-top: 12px;
+  font: 500 clamp(8px, 1vw, 12px)/1.2 system-ui, sans-serif;
+  letter-spacing: .34em;
+  padding-left: .34em;
+  color: rgba(220, 235, 250, .72);
+  opacity: 0;
+  animation: taglineIn 5s ease both;
+}
+
+.progressTrack {
+  width: min(180px, 35vw);
+  height: 3px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.09);
+  opacity: 0;
+  animation: progressContainer 5s ease both;
+}
+
+.progress {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1689d7, #25c7d0, #63c832);
+  box-shadow: 0 0 12px rgba(25, 198, 209, .55);
+  animation: progress 5s linear both;
+}
+
+/* Wave is visible first, then gently gives way to the real logo. */
+@keyframes waveStageIn {
+  0%   { opacity: 0; transform: scale(.72); }
+  7%   { opacity: 1; transform: scale(1); }
+  58%  { opacity: 1; transform: scale(1); }
+  78%  { opacity: .20; transform: scale(.60); }
+  86%  { opacity: 0; transform: scale(.38); }
+  100% { opacity: 0; transform: scale(.38); }
+}
+
+@keyframes logoReveal {
+  0%, 55% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.55);
+    filter: blur(8px);
+  }
+  69% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.55);
+    filter: blur(5px);
+  }
+  79% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: blur(0);
+  }
+  87% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+  94% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes brandIn {
+  0%, 68% { opacity: 0; transform: translateY(8px); }
+  80% { opacity: 1; transform: translateY(0); }
+  93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes taglineIn {
+  0%, 72% { opacity: 0; transform: translateY(6px); }
+  82% { opacity: .72; transform: translateY(0); }
+  93% { opacity: .72; }
+  100% { opacity: 0; }
+}
+
+@keyframes progressContainer {
+  0%, 72% { opacity: 0; }
+  80%, 93% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes progress {
+  0%, 70% { transform: scaleX(0); }
+  92% { transform: scaleX(.96); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes voiceBar {
+  from { transform: scaleY(.65); }
+  to   { transform: scaleY(1.18); }
+}
+
+@keyframes barColor {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(12deg); }
+}
+
+@keyframes ambient {
+  0%, 100% { opacity: .35; transform: scale(.82); }
+  45% { opacity: .8; transform: scale(1.08); }
+  80% { opacity: .5; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .ambientGlow,
+  .waveStage,
+  .logoStage,
+  .brandText,
+  .tagline,
+  .progressTrack,
+  .progress,
+  .bar {
+    animation: none !important;
+  }
+
+  .waveStage {
+    opacity: 0;
+  }
+
+  .logoStage {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .brandText,
+  .tagline,
+  .progressTrack {
+    opacity: 1;
+  }
+}

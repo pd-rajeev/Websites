@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="face" x1="0.15" y1="0.9" x2="0.9" y2="0.1">
+      <stop offset="0" stop-color="#3320A8"/>
+      <stop offset="0.45" stop-color="#1478C9"/>
+      <stop offset="1" stop-color="#28C8B5"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6B2BB8"/>
+      <stop offset="0.45" stop-color="#9E56DB"/>
+      <stop offset="1" stop-color="#247BCB"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#218C55"/>
+      <stop offset="1" stop-color="#8ED238"/>
+    </linearGradient>
+    <linearGradient id="nat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#168FD0"/>
+      <stop offset="1" stop-color="#1458A7"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4EB548"/>
+      <stop offset="1" stop-color="#299345"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main flowing outer arc -->
+  <path d="M390 315
+           C302 350 255 427 257 512
+           C260 638 367 728 505 746
+           C568 754 625 744 678 716"
+        fill="none" stroke="#4A22A8" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Natural leaf pair -->
+  <path d="M383 311 C361 273 364 230 392 196
+           C421 222 428 267 409 307 Z"
+        fill="url(#leaf)"/>
+  <path d="M405 303 C420 246 465 208 526 203
+           C516 257 475 299 405 321 Z"
+        fill="url(#leaf)"/>
+  <path d="M397 305 C410 263 438 232 478 211"
+        fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Stylized right-facing face -->
+  <path d="M405 335
+           C459 293 524 272 582 286
+           C635 298 664 332 673 383
+           C679 419 678 444 699 463
+           C716 478 741 485 750 501
+           C758 516 746 529 724 535
+           C705 540 696 551 703 564
+           C710 577 729 583 726 596
+           C723 608 704 613 695 622
+           C686 631 691 646 683 660
+           C672 681 646 693 614 690
+           C584 687 554 682 530 694
+           C501 708 490 733 489 759
+           C429 744 379 714 347 671
+           C307 617 299 551 316 492
+           C331 434 362 371 405 335 Z"
+        fill="url(#face)"/>
+
+  <!-- Hair/flow highlights -->
+  <path d="M431 338 C370 381 328 446 321 514
+           C315 577 340 633 387 677
+           C355 625 352 567 371 507
+           C388 454 421 403 475 361 Z"
+        fill="#A657D9"/>
+  <path d="M466 340 C399 388 355 446 346 513
+           C337 570 356 622 398 663
+           C374 611 376 557 397 506
+           C419 453 454 410 505 372 Z"
+        fill="#3D78D0" opacity=".9"/>
+  <path d="M500 349 C438 397 400 449 391 510
+           C383 559 397 605 427 639
+           C412 594 419 548 439 503
+           C460 457 492 420 540 384 Z"
+        fill="#238FD0" opacity=".78"/>
+
+  <!-- White negative-space contour to strengthen profile -->
+  <path d="M397 315 C354 349 326 395 310 446"
+        fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Voice waveform -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M783 468 V519" stroke="#0C65BA" stroke-width="22"/>
+    <path d="M823 437 V550" stroke="#1879B8" stroke-width="22"/>
+    <path d="M863 407 V580" stroke="#24BCA7" stroke-width="22"/>
+    <path d="M903 452 V536" stroke="#45B74D" stroke-width="22"/>
+    <path d="M940 480 V508" stroke="#83C93B" stroke-width="22"/>
+  </g>
+
+  <!-- Wordmark: deliberately separated from the icon -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="500" y="885" font-size="105" letter-spacing="-4">
+      <tspan fill="url(#nat)">Nat</tspan><tspan fill="url(#voice)">Voice</tspan>
+    </text>
+  </g>
+</svg>

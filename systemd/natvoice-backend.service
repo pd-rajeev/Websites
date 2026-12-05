@@ -1,0 +1,15 @@
+[Unit]
+Description=NatVoice Node.js Backend Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/html/NatVoice
+ExecStart=/usr/bin/node /var/www/html/NatVoice/server.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
